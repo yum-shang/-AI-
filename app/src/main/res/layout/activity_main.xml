@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp">
+
+    <TextView
+        android:id="@+id/tv_cpu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CPU: --"
+        android:textSize="24sp" />
+
+    <TextView
+        android:id="@+id/tv_memory"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="PSS: --"
+        android:textSize="24sp"
+        android:layout_marginTop="24dp" />
+
+    <TextView
+        android:id="@+id/tv_uss"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="USS: --"
+        android:textSize="24sp"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:id="@+id/tv_temp_bat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="BAT TEMP: --"
+        android:textSize="24sp"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:id="@+id/tv_temp_soc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SOC TEMP: --"
+        android:textSize="24sp"
+        android:layout_marginTop="12dp" />
+
+</LinearLayout>
