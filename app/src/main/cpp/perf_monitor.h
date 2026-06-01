@@ -12,10 +12,10 @@ extern "C" {
 // 获取 CPU 使用率（百分比，第一次调用返回 0.0）
 float getCpuUsage();
 
-// 获取 PSS 内存占用（单位 MB）
+// 获取全系统 PSS 内存占用（所有进程合计，单位 MB）
 float getMemoryPss();
 
-// 获取 USS 内存占用 = Private_Clean + Private_Dirty（单位 MB）
+// 获取全系统 USS 内存占用（所有进程合计，单位 MB）
 float getMemoryUss();
 
 // 获取电池温度（单位 °C，返回 -1.0 表示读取失败）

@@ -103,60 +103,83 @@ float getCpuUsage() {
 }
 
 // ==================== 内存 PSS 采集部分（纯 C++） ====================
-// 读取 /proc/self/smaps，累加所有 Pss: 行的数值，返回 KB
-static long long read_pss_from_smaps() {
-    FILE* fp = fopen("/proc/self/smaps", "r");
-    if (!fp) return 0;
+// 扫描 /proc 下所有进程，累加每个进程的 Pss，返回 KB
+static long long read_total_pss() {
+    DIR* dir = opendir("/proc");
+    if (!dir) return 0;
 
-    char line[512];
     long long total_pss_kb = 0;
+    struct dirent* entry;
 
-    while (fgets(line, sizeof(line), fp)) {
-        // 检查行是否以 "Pss:" 开头（注意冒号后可能有空格）
-        if (strncmp(line, "Pss:", 4) == 0) {
-            // 跳过 "Pss:" 和空格，找到数字
-            char* p = line + 4;
-            while (*p == ' ' || *p == '\t') p++;
-            long long pss_kb = atoll(p);
-            total_pss_kb += pss_kb;
+    while ((entry = readdir(dir)) != nullptr) {
+        if (entry->d_type != DT_DIR) continue;
+        const char* name = entry->d_name;
+        if (name[0] < '0' || name[0] > '9') continue;
+
+        char path[256];
+        snprintf(path, sizeof(path), "/proc/%s/smaps", name);
+        FILE* fp = fopen(path, "r");
+        if (!fp) continue;
+
+        char line[512];
+        while (fgets(line, sizeof(line), fp)) {
+            if (strncmp(line, "Pss:", 4) == 0) {
+                char* p = line + 4;
+                while (*p == ' ' || *p == '\t') p++;
+                total_pss_kb += atoll(p);
+            }
         }
+        fclose(fp);
     }
-    fclose(fp);
-    return total_pss_kb;   // 单位 KB
+    closedir(dir);
+    return total_pss_kb;
 }
 
 float getMemoryPss() {
-    long long pss_kb = read_pss_from_smaps();
+    long long pss_kb = read_total_pss();
     if (pss_kb <= 0) return 0.0f;
-    // 转换为 MB
     return pss_kb / 1024.0f;
 }
 
 // ==================== 内存 USS 采集部分 ====================
-static long long read_uss_from_smaps() {
-    FILE* fp = fopen("/proc/self/smaps", "r");
-    if (!fp) return 0;
+// USS = Private_Clean + Private_Dirty（纯私有内存）
+static long long read_total_uss() {
+    DIR* dir = opendir("/proc");
+    if (!dir) return 0;
 
-    char line[512];
     long long total_uss_kb = 0;
+    struct dirent* entry;
 
-    while (fgets(line, sizeof(line), fp)) {
-        if (strncmp(line, "Private_Clean:", 14) == 0) {
-            char* p = line + 14;
-            while (*p == ' ' || *p == '\t') p++;
-            total_uss_kb += atoll(p);
-        } else if (strncmp(line, "Private_Dirty:", 14) == 0) {
-            char* p = line + 14;
-            while (*p == ' ' || *p == '\t') p++;
-            total_uss_kb += atoll(p);
+    while ((entry = readdir(dir)) != nullptr) {
+        if (entry->d_type != DT_DIR) continue;
+        const char* name = entry->d_name;
+        if (name[0] < '0' || name[0] > '9') continue;
+
+        char path[256];
+        snprintf(path, sizeof(path), "/proc/%s/smaps", name);
+        FILE* fp = fopen(path, "r");
+        if (!fp) continue;
+
+        char line[512];
+        while (fgets(line, sizeof(line), fp)) {
+            if (strncmp(line, "Private_Clean:", 14) == 0) {
+                char* p = line + 14;
+                while (*p == ' ' || *p == '\t') p++;
+                total_uss_kb += atoll(p);
+            } else if (strncmp(line, "Private_Dirty:", 14) == 0) {
+                char* p = line + 14;
+                while (*p == ' ' || *p == '\t') p++;
+                total_uss_kb += atoll(p);
+            }
         }
+        fclose(fp);
     }
-    fclose(fp);
+    closedir(dir);
     return total_uss_kb;
 }
 
 float getMemoryUss() {
-    long long uss_kb = read_uss_from_smaps();
+    long long uss_kb = read_total_uss();
     if (uss_kb <= 0) return 0.0f;
     return uss_kb / 1024.0f;
 }

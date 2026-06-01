@@ -1,80 +1,135 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="32dp">
+    android:padding="12dp">
 
-    <TextView
-        android:id="@+id/tv_cpu"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="CPU: --"
-        android:textSize="24sp" />
+        android:orientation="vertical"
+        android:gravity="center">
 
-    <TextView
-        android:id="@+id/tv_memory"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="PSS: --"
-        android:textSize="24sp"
-        android:layout_marginTop="24dp" />
+        <TextView
+            android:id="@+id/tv_cpu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CPU: --"
+            android:textSize="14sp" />
 
-    <TextView
-        android:id="@+id/tv_uss"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="USS: --"
-        android:textSize="24sp"
-        android:layout_marginTop="12dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center">
 
-    <TextView
-        android:id="@+id/tv_temp_bat"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="BAT TEMP: --"
-        android:textSize="24sp"
-        android:layout_marginTop="12dp" />
+            <TextView
+                android:id="@+id/tv_memory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PSS: --"
+                android:textSize="14sp" />
 
-    <TextView
-        android:id="@+id/tv_temp_soc"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="SOC TEMP: --"
-        android:textSize="24sp"
-        android:layout_marginTop="12dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  |  "
+                android:textSize="14sp" />
 
-    <TextView
-        android:id="@+id/tv_cur_freq0"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="CORE0: --"
-        android:textSize="24sp"
-        android:layout_marginTop="12dp" />
+            <TextView
+                android:id="@+id/tv_uss"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="USS: --"
+                android:textSize="14sp" />
 
-    <TextView
-        android:id="@+id/tv_cur_freq1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="CORE1: --"
-        android:textSize="24sp"
-        android:layout_marginTop="4dp" />
+        </LinearLayout>
 
-    <TextView
-        android:id="@+id/tv_cur_freq2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="CORE2: --"
-        android:textSize="24sp"
-        android:layout_marginTop="4dp" />
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/chart_memory"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginTop="4dp" />
 
-    <TextView
-        android:id="@+id/tv_cur_freq3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="CORE3: --"
-        android:textSize="24sp"
-        android:layout_marginTop="4dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center">
 
-</LinearLayout>
+            <TextView
+                android:id="@+id/tv_temp_bat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="BAT: --"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  |  "
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tv_temp_soc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SOC: --"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/chart_temp"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginTop="4dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tv_cur_freq0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CORE0: --"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tv_cur_freq1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  CORE1: --"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tv_cur_freq2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  CORE2: --"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tv_cur_freq3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="  CORE3: --"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/chart_cpu_freq"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+
+</ScrollView>
