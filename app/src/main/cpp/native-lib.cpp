@@ -25,3 +25,8 @@ extern "C" JNIEXPORT jfloat JNICALL
 Java_com_example_purecpppermonitor2_MainActivity_getSocTempNative(JNIEnv *env, jobject /* this */) {
     return (jfloat) getSocTemp();
 }
+
+extern "C" JNIEXPORT jlong JNICALL
+Java_com_example_purecpppermonitor2_MainActivity_getCurFrequencyNative(JNIEnv *env, jobject /* this */, jint core) {
+    return getCurFrequency(core);
+}

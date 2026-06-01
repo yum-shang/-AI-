@@ -24,6 +24,9 @@ float getBatteryTemp();
 // 获取 SoC（系统级芯片）温度（单位 °C，返回 -1.0 表示读取失败）
 float getSocTemp();
 
+// 获取当前 CPU 核心频率（单位 kHz，返回 -1 表示读取失败）
+long long getCurFrequency(int core);
+
 #ifdef __cplusplus
 }
 #endif

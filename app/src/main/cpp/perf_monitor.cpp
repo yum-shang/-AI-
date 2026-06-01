@@ -261,3 +261,25 @@ float getBatteryTemp() {
 float getSocTemp() {
     return get_temp_by_keyword("soc");
 }
+
+//==================== 查看cpu频率 ====================
+// 返回指定核心的当前频率，单位 MHz；读取失败返回 -1
+long long getCurFrequency(int core) {
+    // 从系统动态获取 CPU 核心数量
+    int cpu_count = sysconf(_SC_NPROCESSORS_CONF);
+    if (core < 0 || core >= cpu_count) return -1;
+
+    char path[256];
+    snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%d/cpufreq/scaling_cur_freq", core);
+    FILE* fp = fopen(path, "r");
+    if (!fp) return -1;
+
+    long long freq_khz = 0;
+    if (fscanf(fp, "%lld", &freq_khz) != 1) {
+        fclose(fp);
+        return -1;
+    }
+    fclose(fp);
+    // 转成 MHz 返回
+    return freq_khz / 1000;
+}

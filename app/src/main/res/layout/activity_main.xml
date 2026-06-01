@@ -45,4 +45,36 @@
         android:textSize="24sp"
         android:layout_marginTop="12dp" />
 
+    <TextView
+        android:id="@+id/tv_cur_freq0"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CORE0: --"
+        android:textSize="24sp"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:id="@+id/tv_cur_freq1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CORE1: --"
+        android:textSize="24sp"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/tv_cur_freq2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CORE2: --"
+        android:textSize="24sp"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/tv_cur_freq3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CORE3: --"
+        android:textSize="24sp"
+        android:layout_marginTop="4dp" />
+
 </LinearLayout>
