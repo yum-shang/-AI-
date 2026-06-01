@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:sharedUserId="android.uid.system">
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- 需要系统权限时取消注释下方配置，并将 APK 推送到 /system/app/ -->
+    <!-- android:sharedUserId="android.uid.system" -->
 
     <application
         android:allowBackup="true"

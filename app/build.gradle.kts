@@ -8,10 +8,10 @@ android {
 
     signingConfigs {
         create("platform") {
-            storeFile = rootProject.file("platform.jks")
-            storePassword = "android"
-            keyAlias = "platform"
-            keyPassword = "android"
+            storeFile = rootProject.file(project.findProperty("SIGNING_STORE_FILE")?.toString() ?: "platform.jks")
+            storePassword = project.findProperty("SIGNING_STORE_PASSWORD")?.toString() ?: ""
+            keyAlias = project.findProperty("SIGNING_KEY_ALIAS")?.toString() ?: ""
+            keyPassword = project.findProperty("SIGNING_KEY_PASSWORD")?.toString() ?: ""
         }
     }
 
