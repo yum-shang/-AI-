@@ -30,7 +30,8 @@ android {
             signingConfig = signingConfigs.getByName("platform")
         }
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             signingConfig = signingConfigs.getByName("platform")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -48,19 +49,11 @@ android {
             version = "3.22.1"
         }
     }
-    buildFeatures {
-        viewBinding = true
-    }
+    
 }
 
 dependencies {
-
     implementation(libs.appcompat)
     implementation(libs.material)
-    implementation(libs.constraintlayout)
     implementation(libs.mpandroidchart)
-
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.ext.junit)
-    androidTestImplementation(libs.espresso.core)
 }

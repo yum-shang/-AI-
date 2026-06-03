@@ -34,6 +34,11 @@ public class MainActivity extends AppCompatActivity {
     private List<Entry>[] entriesTemp = new List[2];
     private List<Entry>[] entriesCpuFreq = new List[4];
 
+    // 缓存 LineDataSet，避免每次创建新对象
+    private LineDataSet[] dataSetsMemory = new LineDataSet[2];
+    private LineDataSet[] dataSetsTemp = new LineDataSet[2];
+    private LineDataSet[] dataSetsCpuFreq = new LineDataSet[4];
+
     private int dataIndex;
 
     private Handler handler = new Handler(Looper.getMainLooper());
@@ -94,14 +99,14 @@ public class MainActivity extends AppCompatActivity {
             entriesCpuFreq[i] = new ArrayList<>();
         }
 
-        setupChart(chartMemory, "MB", 0f, 258f, new String[]{"PSS", "USS"});
-        setupChart(chartTemp, "\u00b0C", 0f, 100f, new String[]{"BAT", "SOC"});
-        setupChart(chartCpuFreq, "MHz", 0f, 2000f, new String[]{"CORE0", "CORE1", "CORE2", "CORE3"});
+        setupChart(chartMemory, "MB", 0f, 258f, new String[]{"PSS", "USS"}, MEMORY_COLORS, dataSetsMemory);
+        setupChart(chartTemp, "\u00b0C", 0f, 100f, new String[]{"BAT", "SOC"}, TEMP_COLORS, dataSetsTemp);
+        setupChart(chartCpuFreq, "MHz", 0f, 2000f, new String[]{"CORE0", "CORE1", "CORE2", "CORE3"}, CPU_COLORS, dataSetsCpuFreq);
 
         startMonitoring();
     }
 
-    private void setupChart(LineChart chart, String unit, float min, float max, String[] labels) {
+    private void setupChart(LineChart chart, String unit, float min, float max, String[] labels, int[] colors, LineDataSet[] dataSets) {
         Description description = new Description();
         description.setText("");
         chart.setDescription(description);
@@ -133,6 +138,18 @@ public class MainActivity extends AppCompatActivity {
         Legend legend = chart.getLegend();
         legend.setTextSize(10f);
         legend.setFormSize(8f);
+
+        // 初始化缓存的 LineDataSet
+        for (int i = 0; i < labels.length; i++) {
+            dataSets[i] = new LineDataSet(new ArrayList<>(), labels[i]);
+            dataSets[i].setColor(colors[i]);
+            dataSets[i].setCircleColor(colors[i]);
+            dataSets[i].setCircleRadius(2f);
+            dataSets[i].setLineWidth(1.5f);
+            dataSets[i].setDrawValues(false);
+            dataSets[i].setMode(LineDataSet.Mode.CUBIC_BEZIER);
+            dataSets[i].setDrawCircles(false);
+        }
     }
 
     private void startMonitoring() {
@@ -163,8 +180,8 @@ public class MainActivity extends AppCompatActivity {
                                     ? String.format("CORE%d: %d MHz", i, freqs[i])
                                     : String.format("CORE%d: N/A", i));
                         }
-                        updateChart(chartMemory, entriesMemory, MEMORY_COLORS, new String[]{"PSS", "USS"}, new float[]{pss, uss});
-                        updateChart(chartTemp, entriesTemp, TEMP_COLORS, new String[]{"BAT", "SOC"}, new float[]{tempBat, tempSoc});
+                        updateChart(chartMemory, entriesMemory, dataSetsMemory, new float[]{pss, uss});
+                        updateChart(chartTemp, entriesTemp, dataSetsTemp, new float[]{tempBat, tempSoc});
                         updateChartCpuFreq(freqs);
                         if (isActive.get() && !isFinishing() && !isDestroyed()) {
                             handler.postDelayed(periodicTask, 1000);
@@ -176,8 +193,7 @@ public class MainActivity extends AppCompatActivity {
         handler.post(periodicTask);
     }
 
-    private void updateChart(LineChart chart, List<Entry>[] entries, int[] colors, String[] labels, float[] values) {
-        List<LineDataSet> dataSets = new ArrayList<>();
+    private void updateChart(LineChart chart, List<Entry>[] entries, LineDataSet[] dataSets, float[] values) {
         for (int i = 0; i < values.length; i++) {
             if (values[i] >= 0) {
                 entries[i].add(new Entry(dataIndex, values[i]));
@@ -185,17 +201,9 @@ public class MainActivity extends AppCompatActivity {
             while (entries[i].size() > MAX_DATA_POINTS) {
                 entries[i].remove(0);
             }
-            LineDataSet dataSet = new LineDataSet(entries[i], labels[i]);
-            dataSet.setColor(colors[i]);
-            dataSet.setCircleColor(colors[i]);
-            dataSet.setCircleRadius(2f);
-            dataSet.setLineWidth(1.5f);
-            dataSet.setDrawValues(false);
-            dataSet.setMode(LineDataSet.Mode.CUBIC_BEZIER);
-            dataSet.setDrawCircles(false);
-            dataSets.add(dataSet);
+            dataSets[i].setValues(entries[i]);
         }
-        LineData lineData = new LineData(dataSets.toArray(new LineDataSet[0]));
+        LineData lineData = new LineData(dataSets);
         chart.setData(lineData);
         chart.notifyDataSetChanged();
         chart.invalidate();
@@ -203,7 +211,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateChartCpuFreq(long[] freqs) {
-        List<LineDataSet> dataSets = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
             if (freqs[i] >= 0) {
                 entriesCpuFreq[i].add(new Entry(dataIndex, (float) freqs[i]));
@@ -211,18 +218,10 @@ public class MainActivity extends AppCompatActivity {
             while (entriesCpuFreq[i].size() > MAX_DATA_POINTS) {
                 entriesCpuFreq[i].remove(0);
             }
-            LineDataSet dataSet = new LineDataSet(entriesCpuFreq[i], "CORE" + i);
-            dataSet.setColor(CPU_COLORS[i]);
-            dataSet.setCircleColor(CPU_COLORS[i]);
-            dataSet.setCircleRadius(2f);
-            dataSet.setLineWidth(1.5f);
-            dataSet.setDrawValues(false);
-            dataSet.setMode(LineDataSet.Mode.CUBIC_BEZIER);
-            dataSet.setDrawCircles(false);
-            dataSets.add(dataSet);
+            dataSetsCpuFreq[i].setValues(entriesCpuFreq[i]);
         }
         dataIndex++;
-        LineData lineData = new LineData(dataSets.toArray(new LineDataSet[0]));
+        LineData lineData = new LineData(dataSetsCpuFreq);
         chartCpuFreq.setData(lineData);
         chartCpuFreq.notifyDataSetChanged();
         chartCpuFreq.invalidate();

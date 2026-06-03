@@ -12,6 +12,10 @@
 #   public *;
 #}
 
+# MPAndroidChart 混淆规则
+-keep class com.github.mikephil.charting.** { *; }
+-dontwarn com.github.mikephil.charting.**
+
 # Uncomment this to preserve the line number information for
 # debugging stack traces.
 #-keepattributes SourceFile,LineNumberTable
